@@ -1,0 +1,7 @@
+/* Bootstrap 5 is loaded via CDN in resources/views/app.blade.php.
+   This file is intentionally left as a placeholder for any small
+   global overrides you want to add. */
+
+body {
+    background-color: #f8f9fa;
+}
