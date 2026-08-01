@@ -2,6 +2,10 @@
 
 A Laravel 12 application that lets a user upload a CSV file of products, processes it asynchronously via a queued job, imports/updates the products in a Shopify store via the Admin REST API, attaches them to a target collection, and tracks import status on a dashboard. The frontend is built with Vue 3 via Inertia.js.
 
+**Repository**: https://github.com/Neelbhadani/laravel-shopify-import
+
+**Demo Video**: [workingApplication.webm](https://github.com/Neelbhadani/laravel-shopify-import/blob/main/workingApplication.webm)
+
 ## Overview of Implementation
 
 ### Architecture
@@ -38,14 +42,25 @@ A Laravel 12 application that lets a user upload a CSV file of products, process
 - Node.js 18+ and npm
 - MySQL or SQLite
 
-### 1. Install dependencies
+### 1. Clone the repository
+```bash
+git clone https://github.com/Neelbhadani/laravel-shopify-import.git
+cd laravel-shopify-import
+```
+
+### 2. Install dependencies
 ```bash
 composer install
 npm install
 ```
 
-### 2. Configure environment
-Copy `.env.example` to `.env` if it doesn't already exist, then set:
+### 3. Configure environment
+Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+Then set the following in `.env`:
 ```
 QUEUE_CONNECTION=database
 
@@ -56,19 +71,14 @@ SHOPIFY_API_VERSION=2025-01
 ```
 Set your database connection (`DB_CONNECTION`, plus `DB_DATABASE` etc. for MySQL, or point `DB_CONNECTION=sqlite` at a `database/database.sqlite` file for SQLite).
 
-Generate the app key if it isn't set already:
-```bash
-php artisan key:generate
-```
-
-### 3. Run migrations
+### 4. Run migrations
 ```bash
 php artisan queue:table
 php artisan migrate
 php artisan storage:link
 ```
 
-### 4. Start the application
+### 5. Start the application
 Run each of these in its own terminal:
 ```bash
 npm run dev
@@ -76,7 +86,7 @@ php artisan queue:work
 php artisan serve
 ```
 
-### 5. Open the app
+### 6. Open the app
 Visit `http://127.0.0.1:8000/upload`.
 
 ## Instructions for Testing the Application
@@ -92,3 +102,4 @@ Visit `http://127.0.0.1:8000/upload`.
 
 ## Notes
 - Shopify credentials must be set in your local `.env` file and are never committed to version control. Rotate them regularly, especially after use in shared or sandbox environments.
+- This project was tested against a Shopify development/sandbox store.
